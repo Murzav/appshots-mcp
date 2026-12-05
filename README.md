@@ -236,6 +236,31 @@ prompts.rs  → prompt content generators
 
 **Layer rule:** `server -> tools -> service -> model`. Services have NO I/O.
 
+## Claude Code Skill
+
+There's a [Claude Code skill](skills/appshots-mcp/SKILL.md) shipped with the project that teaches Claude how to drive all 24 tools and 3 prompts. It activates automatically on App Store screenshot, caption and ASO requests.
+
+What it does for you:
+
+- Starts every session with a readiness check instead of guessing project state
+- Picks the right tool sequence per workflow (full pipeline, template design, single-screenshot fixes)
+- Keeps captions tied to ASO keywords instead of random marketing text
+- Uses `modes`/`locales` filters so one fix never re-renders all 780 images
+- Shares terminology with [xcstrings-mcp](https://github.com/Murzav/xcstrings-mcp) through `glossary.json`
+
+Install:
+
+```sh
+mkdir -p ~/.claude/skills/appshots-mcp && curl -sL \
+  https://raw.githubusercontent.com/Murzav/appshots-mcp/master/skills/appshots-mcp/SKILL.md \
+  -o ~/.claude/skills/appshots-mcp/SKILL.md
+```
+
+Or clone and copy:
+```sh
+cp -r skills/appshots-mcp ~/.claude/skills/
+```
+
 ## Performance
 
 | Operation | Target |
